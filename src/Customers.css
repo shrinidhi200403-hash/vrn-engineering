@@ -1,0 +1,379 @@
+/* =========================
+   CUSTOMERS PAGE
+========================= */
+
+.customers-page {
+  width: 100%;
+  min-height: 80vh;
+  background: #ffffff;
+  overflow: hidden;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+/* =========================
+   PREMIUM HEADING BANNER
+========================= */
+
+.customers-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 65px 20px;
+  text-align: center;
+
+  background: linear-gradient(
+    115deg,
+    #061f30,
+    #10465d
+  );
+}
+
+.customers-subtitle {
+  position: relative;
+  display: block;
+  color: #a9c8d8;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 5px;
+  margin-bottom: 22px;
+}
+
+/* OPTION 1 - CHAMPAGNE GOLD */
+
+.customers-banner h1 {
+  position: relative;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 500;
+  color: #e5c99a;
+  letter-spacing: 0.5px;
+  line-height: 1.3;
+  margin: 0;
+  text-align: center;
+}
+
+.customers-heading-line {
+  position: relative;
+  width: 65px;
+  height: 3px;
+  background: #e5c99a;
+  margin: 28px auto 0;
+}
+
+/* Banner geometric decoration */
+
+.customers-decoration {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border: 35px solid rgba(255, 255, 255, 0.025);
+  transform: rotate(45deg);
+  right: -80px;
+  top: -150px;
+  pointer-events: none;
+}
+
+/* =========================
+   AUTOMATIC SCROLLING
+========================= */
+
+.customers-slider {
+  width: 100%;
+  overflow: hidden;
+  padding: 55px 0 25px;
+}
+
+.customers-track {
+  display: flex;
+  width: max-content;
+  animation: customersScroll 22s linear infinite;
+  will-change: transform;
+}
+
+.customers-group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+@keyframes customersScroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pause on hover */
+
+.customers-track:hover {
+  animation-play-state: paused;
+}
+
+.customers-track.customers-paused {
+  animation-play-state: paused;
+}
+
+/* =========================
+   GEOMETRIC CUSTOMER CARDS
+========================= */
+
+.customer-card {
+  position: relative;
+  box-sizing: border-box;
+  flex-shrink: 0;
+
+  width: 350px;
+  height: 220px;
+  margin: 0 13px;
+  padding: 30px 32px;
+
+  background: linear-gradient(
+    145deg,
+    #f4f7f9,
+    #e8eff3
+  );
+
+  clip-path: polygon(
+    32px 0,
+    100% 0,
+    100% calc(100% - 32px),
+    calc(100% - 32px) 100%,
+    0 100%,
+    0 32px
+  );
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  transition: background 0.3s ease;
+}
+
+/* Top-left geometric shape */
+
+.customer-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 95px;
+  height: 95px;
+
+  background: linear-gradient(
+    135deg,
+    #082c40,
+    #17607b
+  );
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    0 100%
+  );
+}
+
+/* Bottom-right geometric shape */
+
+.customer-card::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 85px;
+  height: 85px;
+
+  background: linear-gradient(
+    135deg,
+    #17607b,
+    #082c40
+  );
+
+  clip-path: polygon(
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+/* Customer serial number */
+
+.customer-number {
+  position: absolute;
+  top: 27px;
+  left: 17px;
+  z-index: 2;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Customer company name */
+
+.customer-card-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.customer-card h3 {
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.4px;
+  color: #102d3e;
+  margin: 0;
+}
+
+/* Small divider */
+
+.customer-line {
+  width: 40px;
+  height: 2px;
+  background: #1684a6;
+  margin: 18px auto;
+}
+
+/* Customer location */
+
+.customer-card p {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  color: #657681;
+  margin: 0;
+}
+
+/* Hover effect */
+
+.customer-card:hover {
+  background: #dce9ef;
+}
+
+/* =========================
+   PAUSE / RESUME BUTTON
+========================= */
+
+.customers-controls {
+  text-align: center;
+  padding: 10px 0 40px;
+}
+
+.customers-pause-btn {
+  background: transparent;
+  border: none;
+  color: #082c40;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.customers-pause-btn:hover {
+  color: #1684a6;
+}
+
+.customers-pause-btn:focus-visible {
+  outline: 2px solid #1684a6;
+  outline-offset: 4px;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+  .customers-banner {
+    padding: 45px 15px;
+  }
+
+  .customers-banner h1 {
+    font-size: 32px;
+  }
+
+  .customers-subtitle {
+    font-size: 11px;
+    letter-spacing: 3px;
+  }
+
+  .customers-slider {
+    padding: 35px 0 20px;
+  }
+
+  .customer-card {
+    width: 280px;
+    height: 190px;
+    padding: 30px 25px;
+    margin: 0 10px;
+  }
+
+  .customer-card h3 {
+    font-size: 16px;
+  }
+
+  .customer-card p {
+    font-size: 10px;
+  }
+
+  .customer-card::before {
+    width: 75px;
+    height: 75px;
+  }
+
+  .customer-card::after {
+    width: 65px;
+    height: 65px;
+  }
+
+  .customer-number {
+    top: 24px;
+    left: 14px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .customers-banner h1 {
+    font-size: 28px;
+  }
+
+  .customer-card {
+    width: 260px;
+    height: 180px;
+  }
+
+  .customer-card h3 {
+    font-size: 15px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .customers-track {
+    animation: none;
+    width: 100%;
+  }
+
+  .customers-group {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .customers-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .customers-controls {
+    display: none;
+  }
+}

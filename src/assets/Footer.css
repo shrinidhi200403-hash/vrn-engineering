@@ -1,0 +1,172 @@
+/* VRN ENGINEERING FOOTER */
+
+.vrn-footer {
+  width: 100%;
+  background: #062536;
+  color: #ffffff;
+  font-family: "Inter", Arial, sans-serif;
+  border-top: 3px solid #087eaf;
+}
+
+.vrn-footer * {
+  box-sizing: border-box;
+}
+
+/* FOOTER LAYOUT */
+
+.vrn-footer .footer-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 50px 6%;
+
+  display: grid;
+  grid-template-columns: 1.3fr 0.8fr 1fr 1.3fr;
+  gap: 35px;
+}
+
+/* COMPANY LOGO */
+
+.vrn-footer .footer-logo-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  padding: 10px 15px;
+  border-radius: 5px;
+  margin-bottom: 18px;
+}
+
+.vrn-footer .footer-logo {
+  width: 190px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* COMPANY DESCRIPTION */
+
+.vrn-footer .footer-company p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #bdcfd9;
+  margin: 0 0 12px;
+}
+
+/* SECTION HEADINGS */
+
+.vrn-footer .footer-section h3 {
+  position: relative;
+  font-size: 17px;
+  font-weight: 650;
+  color: #ffffff;
+  margin: 0 0 25px;
+  padding-bottom: 12px;
+}
+
+.vrn-footer .footer-section h3::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 35px;
+  height: 2px;
+  background: #36a9d1;
+}
+
+/* FOOTER LINKS */
+
+.vrn-footer .footer-section > a {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.vrn-footer a {
+  color: #bdcfd9;
+  font-size: 14px;
+  line-height: 1.6;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.vrn-footer a:hover {
+  color: #ffffff;
+}
+
+/* CONTACT INFORMATION */
+
+.vrn-footer .footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.vrn-footer .footer-contact-item svg {
+  flex-shrink: 0;
+  color: #53b9df;
+  margin-top: 3px;
+}
+
+.vrn-footer .footer-contact-item p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #bdcfd9;
+  margin: 0;
+}
+
+.vrn-footer .footer-contact-item a {
+  overflow-wrap: anywhere;
+}
+
+/* COPYRIGHT SECTION */
+
+.vrn-footer .footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 20px;
+  text-align: center;
+  background: #041e2c;
+}
+
+.vrn-footer .footer-bottom p {
+  color: #bdcfd9;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 1024px) {
+
+  .vrn-footer .footer-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px;
+    padding: 40px 6%;
+  }
+
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+  .vrn-footer .footer-container {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 35px 7%;
+    gap: 28px;
+  }
+
+  .vrn-footer .footer-logo {
+    width: 170px;
+  }
+
+  .vrn-footer .footer-section h3 {
+    font-size: 16px;
+    margin-bottom: 18px;
+  }
+
+  .vrn-footer .footer-bottom p {
+    font-size: 12px;
+  }
+
+}
