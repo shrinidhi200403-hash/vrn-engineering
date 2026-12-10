@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "backend": "cd backend && venv\\Scripts\\python.exe manage.py runserver",
+    "start": "concurrently --kill-others --names FRONTEND,BACKEND \"npm run dev\" \"npm run backend\""
   },
   "dependencies": {
     "lucide-react": "^1.84.0",
@@ -23,6 +25,7 @@
     "@vitejs/devtools-rolldown": "^0.8.3",
     "@vitejs/devtools-vite": "^0.8.3",
     "@vitejs/plugin-react": "^6.3.0",
+    "concurrently": "^10.1.0",
     "eslint": "^10.15.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",

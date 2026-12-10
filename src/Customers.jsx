@@ -1,98 +1,266 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+
+import {
+  MapPin,
+  Handshake,
+  Award,
+  Settings,
+  Users,
+} from "lucide-react";
+
+import cncImage from "./assets/cnc-machine.jpg";
+
 import "./Customers.css";
 
-const customers = [
+const values = [
   {
-    id: "01",
-    name: "ROOTS INDUSTRIES INDIA LIMITED",
-    location: "COIMBATORE",
+    icon: Handshake,
+    title: "Trusted Collaboration",
   },
   {
-    id: "02",
-    name: "TRIDENT ENGINEERS",
-    location: "COIMBATORE",
+    icon: Award,
+    title: "Quality Commitment",
   },
   {
-    id: "03",
-    name: "VISION TECH ENGINEERS",
-    location: "COIMBATORE",
+    icon: Settings,
+    title: "Precision Manufacturing",
   },
   {
-    id: "04",
-    name: "LAKSHMI PRECISION TECHNOLOGIES LTD (LPT)",
-    location: "COIMBATORE",
+    icon: Users,
+    title: "Long-term Partnerships",
   },
 ];
 
-function Customers() {
-  const [paused, setPaused] = useState(false);
+export default function Customers() {
+
+  // BACKEND CUSTOMER DATA
+
+  const [customers, setCustomers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetch("http://127.0.0.1:8000/api/customers/", {
+      signal: controller.signal,
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Unable to load customers");
+        }
+
+        return response.json();
+      })
+      .then((data) => {
+        setCustomers(data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        if (err.name !== "AbortError") {
+          console.error("Customer API Error:", err);
+          setError("Unable to load customers.");
+          setLoading(false);
+        }
+      });
+
+    return () => controller.abort();
+  }, []);
 
   return (
-    <section className="customers-page">
+    <section className="vc-section" id="customers">
 
-      {/* Customer Heading */}
-      <div className="customers-banner">
-        <div className="customers-decoration"></div>
+      {/* CNC BACKGROUND */}
 
-        <span className="customers-subtitle">
-          BUILT ON TRUST
-        </span>
+      <div
+        className="vc-background"
+        style={{
+          backgroundImage: `url(${cncImage})`,
+        }}
+      />
 
-        <h1>Our Valuable Customers</h1>
+      <div className="vc-overlay" />
 
-        <div className="customers-heading-line"></div>
-      </div>
+      <div className="vc-top-light" />
 
-      {/* Automatic Scrolling */}
-      <div className="customers-slider">
+      <div className="vc-content">
 
-        <div
-          className={`customers-track ${
-            paused ? "customers-paused" : ""
-          }`}
-        >
-          {[0, 1].map((group) => (
-            <div
-              className="customers-group"
-              key={group}
-              aria-hidden={group === 1}
-            >
-              {customers.map((customer) => (
-                <div
-                  className="customer-card"
-                  key={customer.id}
-                >
-                  <span className="customer-number">
-                    {customer.id}
-                  </span>
+        {/* HEADING */}
 
-                  <div className="customer-card-content">
-                    <h3>{customer.name}</h3>
+        <div className="vc-heading">
 
-                    <div className="customer-line"></div>
+          <span className="vc-eyebrow">
+            TRUSTED PARTNERS
+          </span>
 
-                    <p>{customer.location}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ))}
+          <h1>
+            Our Valuable{" "}
+            <span>Customers</span>
+          </h1>
+
+          <div className="vc-line" />
+
+          <p>
+            Long-term partnerships built on quality,
+            precision and engineering excellence.
+          </p>
+
+        </div>
+
+        {/* LOADING MESSAGE */}
+
+        {loading && (
+          <p style={{
+            textAlign: "center",
+            color: "#ffffff",
+          }}>
+            Loading customers...
+          </p>
+        )}
+
+        {/* ERROR MESSAGE */}
+
+        {error && (
+          <p style={{
+            textAlign: "center",
+            color: "#ffffff",
+          }}>
+            {error}
+          </p>
+        )}
+
+        {/* EMPTY CUSTOMER LIST */}
+
+        {!loading && !error && customers.length === 0 && (
+          <p style={{
+            textAlign: "center",
+            color: "#ffffff",
+          }}>
+            No customers available.
+          </p>
+        )}
+
+        {/* CONTINUOUS MOVING CUSTOMER CARDS */}
+
+        <div className="vc-slider">
+
+          <div className="vc-track">
+
+            {[0, 1].map((group) => (
+
+              <div
+                className="vc-group"
+                key={group}
+                aria-hidden={group === 1}
+              >
+
+                {customers.map((customer) => (
+
+                  <article
+                    className="vc-card"
+                    key={customer.id}
+                    aria-label={customer.name}
+                  >
+
+                    {/* METALLIC SHINE */}
+
+                    <div className="vc-card-shine" />
+
+                    {/* COMPANY LOGO */}
+
+                    <div className="vc-logo-box">
+
+                      {customer.logo ? (
+                        <img
+                          src={customer.logo}
+                          alt={`${customer.name} logo`}
+                          className="vc-logo"
+                          draggable={false}
+                          style={
+                            customer.name.includes("LPT")
+                              ? {
+                                  transform: "scale(1.6)",
+                                  transformOrigin: "center",
+                                  objectFit: "contain",
+                                }
+                              : undefined
+                          }
+                        />
+                      ) : (
+                        <span>{customer.name}</span>
+                      )}
+
+                    </div>
+
+                    {/* COMPANY DESCRIPTION */}
+
+                    <p className="vc-description">
+                      {customer.description}
+                    </p>
+
+                    <div className="vc-card-line" />
+
+                    {/* LOCATION */}
+
+                    <div className="vc-location">
+
+                      <MapPin
+                        size={15}
+                        strokeWidth={1.8}
+                      />
+
+                      <span>
+                        {customer.location?.toUpperCase()}
+                      </span>
+
+                    </div>
+
+                  </article>
+
+                ))}
+
+              </div>
+
+            ))}
+
+          </div>
+
+        </div>
+
+        {/* PARTNERSHIP VALUES */}
+
+        <div className="vc-values">
+
+          {values.map((value) => {
+
+            const Icon = value.icon;
+
+            return (
+
+              <div
+                className="vc-value"
+                key={value.title}
+              >
+
+                <Icon
+                  size={30}
+                  strokeWidth={1.6}
+                />
+
+                <span>{value.title}</span>
+
+              </div>
+
+            );
+
+          })}
+
         </div>
 
       </div>
 
-      {/* Pause and Resume */}
-      <div className="customers-controls">
-        <button
-          className="customers-pause-btn"
-          onClick={() => setPaused(!paused)}
-        >
-          {paused ? "▶  Resume" : "Ⅱ  Pause"}
-        </button>
-      </div>
+      <div className="vc-bottom-light" />
 
     </section>
   );
 }
-
-export default Customers;

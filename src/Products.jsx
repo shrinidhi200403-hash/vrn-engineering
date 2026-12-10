@@ -1,275 +1,440 @@
-import React, { useState, useEffect } from "react";
+
+import React, { useState } from "react";
 
 import {
+  Layers,
+  Factory,
+  Ruler,
   ArrowRight,
-  Pause,
-  Play,
+  ArrowLeft,
+  ChevronRight,
+  Package,
+  Settings,
 } from "lucide-react";
+
+import ProductCard from "./ProductCard";
+
+import {
+  components,
+  machinery,
+  instruments,
+} from "./productData";
 
 import "./Products.css";
 
-import product1 from "./assets/product1.jpeg";
-import product2 from "./assets/product2.jpeg";
-import product3 from "./assets/product3.jpeg";
-import product4 from "./assets/product4.jpeg";
+/* =====================================
+   PRODUCT CATEGORIES
+===================================== */
 
-const products = [
+const categories = [
   {
-    id: "01",
-    image: product1,
-    name: "Precision Machined Components",
-    category: "PRECISION MACHINING",
+    id: "components",
+    title: "Machined Components",
     description:
-      "High-precision machined components designed for accuracy, reliability and industrial applications.",
+      "High-precision CNC and VMC machined components.",
+    icon: Layers,
+    image: components?.[0]?.image,
+    products: components || [],
+    primary: "#0076C8",
+    secondary: "#07366E",
   },
+
   {
-    id: "02",
-    image: product2,
-    name: "Flanged Components",
-    category: "CNC & VMC MACHINING",
+    id: "machinery",
+    title: "Our Machinery",
     description:
-      "Precision-engineered flanged components manufactured to meet specific industrial requirements.",
+      "Advanced machinery for precision manufacturing.",
+    icon: Factory,
+    image: machinery?.[0]?.image,
+    products: machinery || [],
+    primary: "#009E9E",
+    secondary: "#005C60",
   },
+
   {
-    id: "03",
-    image: product3,
-    name: "Threaded Components",
-    category: "PRECISION ENGINEERING",
+    id: "instruments",
+    title: "Precision Instruments",
     description:
-      "Machined threaded components designed for accurate fitting and reliable performance.",
-  },
-  {
-    id: "04",
-    image: product4,
-    name: "Custom Machined Components",
-    category: "CUSTOM MANUFACTURING",
-    description:
-      "Customized CNC and VMC machined components manufactured according to customer specifications.",
+      "High-quality instruments for accurate measurement.",
+    icon: Ruler,
+    image: instruments?.[0]?.image,
+    products: instruments || [],
+    primary: "#ED7900",
+    secondary: "#BD4100",
   },
 ];
 
-function Products() {
-  const [current, setCurrent] = useState(0);
-  const [paused, setPaused] = useState(false);
+/* =====================================
+   CATEGORY IMAGE
+===================================== */
 
-  const [visibleCount, setVisibleCount] = useState(
-    window.innerWidth <= 768 ? 1 : 2
-  );
+function CategoryImage({ category }) {
+  const [imageError, setImageError] = useState(false);
 
-  const maxIndex = products.length - visibleCount;
-
-  /* RESPONSIVE SCREEN SIZE */
-
-  useEffect(() => {
-    const handleResize = () => {
-      const count =
-        window.innerWidth <= 768 ? 1 : 2;
-
-      setVisibleCount(count);
-
-      setCurrent((prev) =>
-        Math.min(prev, products.length - count)
-      );
-    };
-
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener(
-        "resize",
-        handleResize
-      );
-    };
-  }, []);
-
-  /* FAST AUTOMATIC SLIDER */
-
-  useEffect(() => {
-    if (
-      paused ||
-      window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches
-    ) return;
-
-    const timer = setInterval(() => {
-      setCurrent((prev) =>
-        prev >= maxIndex ? 0 : prev + 1
-      );
-    }, 2500);
-
-    return () => clearInterval(timer);
-
-  }, [paused, maxIndex]);
+  const Icon = category.icon;
 
   return (
-    <section className="vrn-products" id="products">
+    <div className="vrn-category-image">
 
-      {/* PRODUCTS BANNER */}
+      {category.image && !imageError ? (
+        <img
+          src={category.image}
+          alt={category.title}
+          draggable={false}
+          onError={() => setImageError(true)}
+        />
+      ) : (
+        <Icon size={85} strokeWidth={1.3} />
+      )}
 
-      <div className="products-banner">
+      {/* CURVED COLOUR DESIGN */}
 
-        <span>PRECISION MANUFACTURING</span>
+      <svg
+        className="vrn-category-wave"
+        viewBox="0 0 400 65"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
 
-        <h1>Our Products</h1>
-
-        <p>
-          Engineered for Accuracy.
-          Manufactured for Performance.
-        </p>
-
-      </div>
-
-      {/* PRODUCTS INTRODUCTION */}
-
-      <div className="products-intro">
-
-        <span className="products-label">
-          OUR PRODUCT RANGE
-        </span>
-
-        <h2>
-          Precision Components.
-          <br />
-          Reliable Performance.
-        </h2>
-
-        <p>
-          Explore our range of high-precision CNC
-          and VMC machined components, manufactured
-          to meet diverse industrial requirements.
-        </p>
-
-      </div>
-
-      {/* AUTOMATIC PRODUCT SLIDER */}
-
-      <div className="product-slider">
-
-        <div className="slider-window">
-
-          <div
-            className="slider-track"
-            style={{
-              transform: `translateX(-${
-                current * (100 / visibleCount)
-              }%)`,
-            }}
+        <defs>
+          <linearGradient
+            id={`wave-${category.id}`}
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="0%"
           >
+            <stop
+              offset="0%"
+              stopColor={category.primary}
+            />
 
-            {products.map((product) => (
+            <stop
+              offset="100%"
+              stopColor={category.secondary}
+            />
+          </linearGradient>
+        </defs>
 
-              <div
-                className="product-slide"
-                key={product.id}
-                style={{
-                  flexBasis: `${100 / visibleCount}%`,
-                }}
+        <path
+          d="M0 0 C120 65 270 65 400 0 L400 65 L0 65 Z"
+          fill={`url(#wave-${category.id})`}
+        />
+
+        <path
+          d="M0 7 C120 72 270 72 400 18 L400 65 L0 65 Z"
+          fill="#ffffff"
+        />
+
+      </svg>
+
+    </div>
+  );
+}
+
+/* =====================================
+   MAIN PRODUCTS COMPONENT
+===================================== */
+
+export default function Products() {
+
+  const [selectedCategory, setSelectedCategory] =
+    useState(null);
+
+  const activeCategory = categories.find(
+    (category) => category.id === selectedCategory
+  );
+
+  const ActiveIcon = activeCategory?.icon;
+
+  return (
+    <section
+      className="vrn-products-section"
+      id="products"
+    >
+
+      {/* BACKGROUND GEAR DECORATION */}
+
+      <div
+        className="vrn-products-decoration"
+        aria-hidden="true"
+      >
+
+        <Settings
+          size={180}
+          strokeWidth={1}
+          className="vrn-background-gear gear-one"
+        />
+
+        <Settings
+          size={90}
+          strokeWidth={1}
+          className="vrn-background-gear gear-two"
+        />
+
+      </div>
+
+      {/* PRODUCTS HEADER */}
+
+      <div className="vrn-products-header">
+
+        <div className="vrn-heading-label">
+
+          <span className="vrn-heading-line" />
+
+          <span className="vrn-section-label">
+            OUR CAPABILITIES
+          </span>
+
+          <span className="vrn-heading-line" />
+
+        </div>
+
+        <h1>Products & Solutions</h1>
+
+        <p>
+          Precision engineering, advanced manufacturing
+          and reliable measurement solutions.
+        </p>
+
+        <div className="vrn-heading-accent" />
+
+      </div>
+
+      {/* =====================================
+          MAIN CATEGORY CARDS
+      ===================================== */}
+
+      {!activeCategory ? (
+
+        <div className="vrn-category-grid">
+
+          {categories.map((category) => {
+
+            const Icon = category.icon;
+
+            return (
+
+              <button
+                type="button"
+                className="vrn-category-card"
+                key={category.id}
+                onClick={() =>
+                  setSelectedCategory(category.id)
+                }
               >
 
-                <article className="product-card">
+                <CategoryImage category={category} />
 
-                  {/* PRODUCT IMAGE */}
+                <div className="vrn-category-content">
 
-                  <div className="product-image">
+                  <div className="vrn-category-icon">
 
-                    <span className="product-number">
-                      {product.id}
-                    </span>
-
-                    <img
-                      src={product.image}
-                      alt={product.name}
+                    <Icon
+                      size={28}
+                      strokeWidth={1.8}
                     />
 
                   </div>
 
-                  {/* PRODUCT DETAILS */}
+                  <h3>{category.title}</h3>
 
-                  <div className="product-content">
+                  <div className="vrn-category-accent" />
 
-                    <span className="product-category">
-                      {product.category}
-                    </span>
+                  <p>{category.description}</p>
 
-                    <h3>{product.name}</h3>
+                  {/* PRODUCT COUNT — UNCHANGED */}
 
-                    <p>{product.description}</p>
+                  <div className="vrn-category-count">
+
+                    <Package size={17} />
+
+                    {category.products.length} Products
 
                   </div>
 
-                </article>
+                  <div className="vrn-category-link">
+
+                    <span>Explore Products</span>
+
+                    <ArrowRight size={20} />
+
+                  </div>
+
+                </div>
+
+              </button>
+
+            );
+          })}
+
+        </div>
+
+      ) : (
+
+        /* =====================================
+           INNER PRODUCT CATALOGUE
+        ===================================== */
+
+        <div className="vrn-catalogue">
+
+          {/* LEFT SIDEBAR */}
+
+          <aside className="vrn-catalogue-sidebar">
+
+            <button
+              type="button"
+              className="vrn-back-button"
+              onClick={() =>
+                setSelectedCategory(null)
+              }
+            >
+
+              <ArrowLeft size={20} />
+
+              <span>All Categories</span>
+
+            </button>
+
+            <h4>PRODUCT CATEGORIES</h4>
+
+            <div className="vrn-sidebar-navigation">
+
+              {categories.map((category) => {
+
+                const Icon = category.icon;
+
+                return (
+
+                  <button
+                    type="button"
+                    key={category.id}
+                    className={`vrn-sidebar-button ${
+                      selectedCategory === category.id
+                        ? "vrn-selected"
+                        : ""
+                    }`}
+                    onClick={() =>
+                      setSelectedCategory(category.id)
+                    }
+                  >
+
+                    <Icon
+                      size={25}
+                      strokeWidth={1.8}
+                    />
+
+                    <span>{category.title}</span>
+
+                    <ChevronRight size={17} />
+
+                  </button>
+
+                );
+              })}
+
+            </div>
+
+            {/* SIDEBAR GEAR DECORATION */}
+
+            <div
+              className="vrn-sidebar-decoration"
+              aria-hidden="true"
+            >
+
+              <Settings
+                size={150}
+                strokeWidth={1.2}
+                className="vrn-sidebar-gear-large"
+              />
+
+              <Settings
+                size={85}
+                strokeWidth={1.2}
+                className="vrn-sidebar-gear-small"
+              />
+
+            </div>
+
+          </aside>
+
+          {/* RIGHT SIDE PRODUCT CONTENT */}
+
+          <main className="vrn-catalogue-main">
+
+            <div className="vrn-catalogue-heading">
+
+              <div className="vrn-catalogue-title-group">
+
+                <div className="vrn-catalogue-icon">
+
+                  {ActiveIcon && (
+                    <ActiveIcon
+                      size={32}
+                      strokeWidth={1.8}
+                    />
+                  )}
+
+                </div>
+
+                <div className="vrn-catalogue-title">
+
+                  <h2>{activeCategory.title}</h2>
+
+                  <p>{activeCategory.description}</p>
+
+                  <div className="vrn-catalogue-accent" />
+
+                </div>
 
               </div>
 
-            ))}
+              {/* PRODUCT COUNT — UNCHANGED */}
 
-          </div>
+              <div className="vrn-product-count">
 
-        </div>
+                <Package size={19} />
 
-        {/* PAUSE AND PLAY CONTROL */}
+                {activeCategory.products.length} Products
 
-        <div className="slider-dots">
+              </div>
 
-          <button
-            type="button"
-            className="slider-pause"
-            onClick={() =>
-              setPaused((prev) => !prev)
-            }
-            aria-label={
-              paused
-                ? "Play slideshow"
-                : "Pause slideshow"
-            }
-          >
+            </div>
 
-            {paused ? (
-              <Play size={15} />
-            ) : (
-              <Pause size={15} />
-            )}
+            {/* PRODUCT CARDS */}
 
-          </button>
+            <div
+              className="vrn-catalogue-grid"
+              key={activeCategory.id}
+            >
 
-        </div>
+              {activeCategory.products.length > 0 ? (
 
-      </div>
+                activeCategory.products.map(
+                  (product, index) => (
 
-      {/* CUSTOM MANUFACTURING SECTION */}
+                    <ProductCard
+                      key={product.id ?? index}
+                      {...product}
+                    />
 
-      <div className="products-cta">
+                  )
+                )
 
-        <div>
+              ) : (
 
-          <span>
-            CUSTOM MANUFACTURING SOLUTIONS
-          </span>
+                <p>No products available.</p>
 
-          <h2>
-            Looking for Customized Components?
-          </h2>
+              )}
 
-          <p>
-            Connect with VRN Engineering for your
-            precision manufacturing requirements.
-          </p>
+            </div>
+
+          </main>
 
         </div>
 
-        <a
-          href="#contact"
-          className="products-contact"
-        >
-          Contact Us
-          <ArrowRight size={22} />
-        </a>
-
-      </div>
+      )}
 
     </section>
   );
 }
-
-export default Products;

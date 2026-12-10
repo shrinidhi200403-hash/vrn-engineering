@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 
 import {
@@ -121,11 +122,13 @@ function App() {
           className="brand"
           onClick={() => handleNavigation("Home")}
         >
+
           <img
-            src="/vrn-logo.png"
+            src={`${import.meta.env.BASE_URL}vrn-logo.png`}
             alt="VRN Engineering"
             className="logo"
           />
+
         </a>
 
         <nav
@@ -155,6 +158,7 @@ function App() {
         {/* Mobile Menu Button */}
 
         <button
+          type="button"
           className="menu-toggle"
           aria-label="Toggle navigation"
           aria-expanded={menuOpen}
@@ -196,9 +200,11 @@ function App() {
                     Engineered for
                     <br />
                     Precision.
+
                     <span className="highlight">
                       Built for Performance.
                     </span>
+
                   </h1>
 
                   <p>
@@ -245,7 +251,9 @@ function App() {
 
             </section>
 
-            {/* Features Section */}
+            {/* =========================
+                FEATURES SECTION
+            ========================= */}
 
             <section className="features-section">
 
@@ -263,10 +271,12 @@ function App() {
                     >
 
                       <div className="feature-icon">
+
                         <Icon
                           size={43}
                           strokeWidth={1.8}
                         />
+
                       </div>
 
                       <div className="feature-content">
@@ -304,7 +314,7 @@ function App() {
         {active === "Products" && <Products />}
 
         {/* =========================
-            CUSTOMERS PAGE - NEW
+            CUSTOMERS PAGE
         ========================= */}
 
         {active === "Customers" && <Customers />}
@@ -317,9 +327,11 @@ function App() {
 
       </main>
 
-      {/* Footer - Contact Page Only */}
+      {/* =========================
+          COMMON FOOTER - ALL PAGES
+      ========================= */}
 
-      {active === "Contact" && <Footer />}
+      <Footer />
 
     </div>
 

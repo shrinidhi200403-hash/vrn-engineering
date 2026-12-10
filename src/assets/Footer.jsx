@@ -1,103 +1,208 @@
+
 import React from "react";
-import { Mail, Phone, MapPin } from "lucide-react";
+
+import {
+  MapPin,
+  Phone,
+  Mail,
+  ChevronRight,
+} from "lucide-react";
+
 import "./Footer.css";
 
-function Footer() {
+export default function Footer() {
+
+  const quickLinks = [
+    { name: "Home", link: "#home" },
+    { name: "About Us", link: "#about" },
+    { name: "Products", link: "#products" },
+    { name: "Contact Us", link: "#contact" },
+  ];
+
+  const products = [
+    "CNC Components",
+    "VMC Components",
+    "Threaded Components",
+    "Custom Machined Parts",
+  ];
+
   return (
     <footer className="vrn-footer">
 
-      <div className="footer-container">
+      {/* MAIN FOOTER */}
 
-        {/* COMPANY INFORMATION */}
+      <div className="vrn-footer-main">
 
-        <div className="footer-company">
+        {/* BACKGROUND WAVE */}
 
-          <div className="footer-logo-box">
-            <img
-              src="/vrn-logo.png"
-              alt="VRN Engineering"
-              className="footer-logo"
+        <div
+          className="vrn-footer-wave"
+          aria-hidden="true"
+        >
+
+          <svg
+            viewBox="0 0 1440 180"
+            preserveAspectRatio="none"
+          >
+
+            <path
+              d="M0 110 C400 220 1050 220 1440 0 L1440 180 L0 180 Z"
+              fill="#dceaf7"
             />
-          </div>
 
-          <p>
-            Engineering Precision.
-            Delivering Excellence.
-          </p>
+            <path
+              d="M0 135 C450 230 1100 190 1440 55 L1440 180 L0 180 Z"
+              fill="#c5ddf2"
+            />
 
-          <p>
-            Manufacturers of high-precision CNC
-            and VMC machined components for
-            industrial applications.
-          </p>
+          </svg>
 
         </div>
 
-        {/* QUICK LINKS */}
+        <div className="vrn-footer-container">
 
-        <div className="footer-section">
+          {/* COMPANY LOGO */}
 
-          <h3>Quick Links</h3>
+          <div className="vrn-footer-brand">
 
-          <a href="#home">Home</a>
-          <a href="#about">About Us</a>
-          <a href="#products">Products</a>
-          <a href="#contact">Contact Us</a>
+            <img
+              src={`${import.meta.env.BASE_URL}vrn-logo.png`}
+              alt="VRN Engineering"
+              className="vrn-footer-logo"
+            />
 
-        </div>
-
-        {/* PRODUCTS */}
-
-        <div className="footer-section">
-
-          <h3>Our Products</h3>
-
-          <a href="#products">CNC Components</a>
-          <a href="#products">VMC Components</a>
-          <a href="#products">Threaded Components</a>
-          <a href="#products">Custom Machined Parts</a>
-
-        </div>
-
-        {/* CONTACT INFORMATION */}
-
-        <div className="footer-section">
-
-          <h3>Contact Information</h3>
-
-          <div className="footer-contact-item">
-            <MapPin size={20} />
-
-            <p>
-              137/1, A2B Om Sakthi Nagar,
-              Chinnavedampatti,
-              Coimbatore - 641047.
+            <p className="vrn-footer-tagline">
+              Engineering Precision. Delivering Excellence.
             </p>
+
+            <p className="vrn-footer-description">
+              Manufacturers of high-precision CNC and VMC
+              machined components for industrial applications.
+            </p>
+
           </div>
 
-          <div className="footer-contact-item">
-            <Phone size={18} />
+          {/* QUICK LINKS */}
 
-            <a href="tel:+919865303065">
-              +91 98653 03065
-            </a>
+          <div className="vrn-footer-column">
+
+            <h3>Quick Links</h3>
+
+            <div className="vrn-footer-line" />
+
+            <ul>
+
+              {quickLinks.map((item) => (
+
+                <li key={item.name}>
+
+                  <a href={item.link}>
+
+                    <ChevronRight size={17} />
+
+                    <span>{item.name}</span>
+
+                  </a>
+
+                </li>
+
+              ))}
+
+            </ul>
+
           </div>
 
-          <div className="footer-contact-item">
-            <Mail size={18} />
+          {/* OUR PRODUCTS */}
 
-            <a href="mailto:vrnpazhani@gmail.com">
-              vrnpazhani@gmail.com
-            </a>
+          <div className="vrn-footer-column">
+
+            <h3>Our Products</h3>
+
+            <div className="vrn-footer-line" />
+
+            <ul>
+
+              {products.map((product) => (
+
+                <li key={product}>
+
+                  <a href="#products">
+
+                    <ChevronRight size={17} />
+
+                    <span>{product}</span>
+
+                  </a>
+
+                </li>
+
+              ))}
+
+            </ul>
+
+          </div>
+
+          {/* CONTACT INFORMATION */}
+
+          <div className="vrn-footer-column">
+
+            <h3>Contact Information</h3>
+
+            <div className="vrn-footer-line" />
+
+            <div className="vrn-footer-contact">
+
+              {/* ADDRESS */}
+
+              <div className="vrn-footer-contact-item">
+
+                <MapPin size={22} />
+
+                <span>
+                  137/1, A2B Om Sakthi Nagar,
+                  <br />
+                  Chinnavedampatti, Coimbatore - 641047.
+                </span>
+
+              </div>
+
+              {/* PHONE */}
+
+              <a
+                href="tel:+919865303065"
+                className="vrn-footer-contact-item"
+              >
+
+                <Phone size={20} />
+
+                <span>+91 98653 03065</span>
+
+              </a>
+
+              {/* EMAIL */}
+
+              <a
+                href="mailto:vrnpazhani@gmail.com"
+                className="vrn-footer-contact-item"
+              >
+
+                <Mail size={21} />
+
+                <span>vrnpazhani@gmail.com</span>
+
+              </a>
+
+            </div>
+
           </div>
 
         </div>
 
       </div>
 
-      {/* COPYRIGHT */}
+      {/* COPYRIGHT SECTION */}
 
-      <div className="footer-bottom">
+      <div className="vrn-footer-bottom">
 
         <p>
           © {new Date().getFullYear()} VRN Engineering.
@@ -109,5 +214,3 @@ function Footer() {
     </footer>
   );
 }
-
-export default Footer;
