@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useRef } from "react";
 
 import {
   MapPin,
@@ -6,11 +6,57 @@ import {
   Award,
   Settings,
   Users,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 
 import cncImage from "./assets/cnc-machine.jpg";
 
+import rootsLogo from "./assets/customers/roots.png";
+import tridentLogo from "./assets/customers/trident.png";
+import visionLogo from "./assets/customers/vision.png";
+import lptLogo from "./assets/customers/lpt.png";
+
 import "./Customers.css";
+
+// CUSTOMER DETAILS
+
+const customers = [
+  {
+    id: 1,
+    name: "ROOTS INDUSTRIES INDIA LIMITED",
+    logo: rootsLogo,
+    description:
+      "Manufacturer of automotive horns and related products, serving the automotive industry.",
+    location: "Coimbatore",
+  },
+  {
+    id: 2,
+    name: "TRIDENT ENGINEERS",
+    logo: tridentLogo,
+    description:
+      "Manufacturer and exporter of commercial kitchen equipment and food processing machinery.",
+    location: "Coimbatore",
+  },
+  {
+    id: 3,
+    name: "VISION TECH ENGINEERS",
+    logo: visionLogo,
+    description:
+      "Specializes in engineering design, product development and sheet metal fabrication solutions.",
+    location: "Coimbatore",
+  },
+  {
+    id: 4,
+    name: "LAKSHMI PRECISION TECHNOLOGIES LTD (LPT)",
+    logo: lptLogo,
+    description:
+      "Specializes in precision-machined components, die casting and assemblies for textile and engineering industries.",
+    location: "Coimbatore",
+  },
+];
+
+// PARTNERSHIP VALUES
 
 const values = [
   {
@@ -32,40 +78,64 @@ const values = [
 ];
 
 export default function Customers() {
+  const sliderRef = useRef(null);
 
-  // BACKEND CUSTOMER DATA
+  // MANUAL BUTTON SCROLLING
 
-  const [customers, setCustomers] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const moveSlider = (direction) => {
+    const slider = sliderRef.current;
 
-  useEffect(() => {
-    const controller = new AbortController();
+    if (!slider) return;
 
-    fetch("http://127.0.0.1:8000/api/customers/", {
-      signal: controller.signal,
-    })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Unable to load customers");
-        }
+    const card = slider.querySelector(".vc-card");
+    const track = slider.querySelector(".vc-track");
 
-        return response.json();
-      })
-      .then((data) => {
-        setCustomers(data);
-        setLoading(false);
-      })
-      .catch((err) => {
-        if (err.name !== "AbortError") {
-          console.error("Customer API Error:", err);
-          setError("Unable to load customers.");
-          setLoading(false);
-        }
+    if (!card || !track) return;
+
+    const gap =
+      parseFloat(window.getComputedStyle(track).columnGap) || 0;
+
+    const distance =
+      card.getBoundingClientRect().width + gap;
+
+    const maxScroll =
+      slider.scrollWidth - slider.clientWidth;
+
+    if (maxScroll <= 1) return;
+
+    // RIGHT BUTTON
+
+    if (
+      direction === 1 &&
+      slider.scrollLeft >= maxScroll - 5
+    ) {
+      slider.scrollTo({
+        left: 0,
+        behavior: "smooth",
       });
 
-    return () => controller.abort();
-  }, []);
+      return;
+    }
+
+    // LEFT BUTTON
+
+    if (
+      direction === -1 &&
+      slider.scrollLeft <= 5
+    ) {
+      slider.scrollTo({
+        left: maxScroll,
+        behavior: "smooth",
+      });
+
+      return;
+    }
+
+    slider.scrollBy({
+      left: direction * distance,
+      behavior: "smooth",
+    });
+  };
 
   return (
     <section className="vc-section" id="customers">
@@ -94,8 +164,7 @@ export default function Customers() {
           </span>
 
           <h1>
-            Our Valuable{" "}
-            <span>Customers</span>
+            Our Valuable <span>Customers</span>
           </h1>
 
           <div className="vc-line" />
@@ -107,123 +176,106 @@ export default function Customers() {
 
         </div>
 
-        {/* LOADING MESSAGE */}
+        {/* CUSTOMER SLIDER */}
 
-        {loading && (
-          <p style={{
-            textAlign: "center",
-            color: "#ffffff",
-          }}>
-            Loading customers...
-          </p>
-        )}
+        <div className="vc-slider-wrapper">
 
-        {/* ERROR MESSAGE */}
+          {/* LEFT ARROW */}
 
-        {error && (
-          <p style={{
-            textAlign: "center",
-            color: "#ffffff",
-          }}>
-            {error}
-          </p>
-        )}
+          <button
+            type="button"
+            className="vc-arrow vc-prev"
+            onClick={() => moveSlider(-1)}
+            aria-label="Previous customer"
+          >
+            <ChevronLeft
+              size={26}
+              strokeWidth={2}
+            />
+          </button>
 
-        {/* EMPTY CUSTOMER LIST */}
+          {/* CUSTOMER CARDS */}
 
-        {!loading && !error && customers.length === 0 && (
-          <p style={{
-            textAlign: "center",
-            color: "#ffffff",
-          }}>
-            No customers available.
-          </p>
-        )}
+          <div
+            className="vc-slider"
+            ref={sliderRef}
+          >
 
-        {/* CONTINUOUS MOVING CUSTOMER CARDS */}
+            <div className="vc-track">
 
-        <div className="vc-slider">
+              {customers.map((customer) => (
 
-          <div className="vc-track">
+                <article
+                  className="vc-card"
+                  key={customer.id}
+                  aria-label={customer.name}
+                >
 
-            {[0, 1].map((group) => (
+                  {/* METALLIC SHINE */}
 
-              <div
-                className="vc-group"
-                key={group}
-                aria-hidden={group === 1}
-              >
+                  <div className="vc-card-shine" />
 
-                {customers.map((customer) => (
+                  {/* COMPANY LOGO */}
 
-                  <article
-                    className="vc-card"
-                    key={customer.id}
-                    aria-label={customer.name}
-                  >
+                  <div className="vc-logo-box">
 
-                    {/* METALLIC SHINE */}
+                    <img
+                      src={customer.logo}
+                      alt={`${customer.name} logo`}
+                      className={
+                        customer.id === 4
+                          ? "vc-logo vc-lpt-logo"
+                          : "vc-logo"
+                      }
+                      draggable={false}
+                    />
 
-                    <div className="vc-card-shine" />
+                  </div>
 
-                    {/* COMPANY LOGO */}
+                  {/* COMPANY DESCRIPTION */}
 
-                    <div className="vc-logo-box">
+                  <p className="vc-description">
+                    {customer.description}
+                  </p>
 
-                      {customer.logo ? (
-                        <img
-                          src={customer.logo}
-                          alt={`${customer.name} logo`}
-                          className="vc-logo"
-                          draggable={false}
-                          style={
-                            customer.name.includes("LPT")
-                              ? {
-                                  transform: "scale(1.6)",
-                                  transformOrigin: "center",
-                                  objectFit: "contain",
-                                }
-                              : undefined
-                          }
-                        />
-                      ) : (
-                        <span>{customer.name}</span>
-                      )}
+                  <div className="vc-card-line" />
 
-                    </div>
+                  {/* LOCATION */}
 
-                    {/* COMPANY DESCRIPTION */}
+                  <div className="vc-location">
 
-                    <p className="vc-description">
-                      {customer.description}
-                    </p>
+                    <MapPin
+                      size={15}
+                      strokeWidth={1.8}
+                    />
 
-                    <div className="vc-card-line" />
+                    <span>
+                      {customer.location.toUpperCase()}
+                    </span>
 
-                    {/* LOCATION */}
+                  </div>
 
-                    <div className="vc-location">
+                </article>
 
-                      <MapPin
-                        size={15}
-                        strokeWidth={1.8}
-                      />
+              ))}
 
-                      <span>
-                        {customer.location?.toUpperCase()}
-                      </span>
-
-                    </div>
-
-                  </article>
-
-                ))}
-
-              </div>
-
-            ))}
+            </div>
 
           </div>
+
+          {/* RIGHT ARROW */}
+
+          <button
+            type="button"
+            className="vc-arrow vc-next"
+            onClick={() => moveSlider(1)}
+            aria-label="Next customer"
+          >
+            <ChevronRight
+              size={26}
+              strokeWidth={2}
+            />
+          </button>
 
         </div>
 
@@ -247,7 +299,9 @@ export default function Customers() {
                   strokeWidth={1.6}
                 />
 
-                <span>{value.title}</span>
+                <span>
+                  {value.title}
+                </span>
 
               </div>
 

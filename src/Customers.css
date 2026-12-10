@@ -1,16 +1,20 @@
-/* ==============================
-   CUSTOMERS SECTION
-================================ */
+/* =====================================
+   VRN ENGINEERING - CUSTOMERS PAGE
+===================================== */
 
 .vc-section {
   position: relative;
   width: 100%;
   min-height: 100vh;
-  padding: 40px 0 50px;
+  padding: 65px 0;
   overflow: hidden;
-  background: #071522;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  isolation: isolate;
+  background: #06131e;
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  box-sizing: border-box;
+}
+
+.vc-section * {
+  box-sizing: border-box;
 }
 
 /* CNC BACKGROUND */
@@ -18,438 +22,447 @@
 .vc-background {
   position: absolute;
   inset: 0;
-  background-size: cover;
   background-position: center;
+  background-size: cover;
   background-repeat: no-repeat;
-  z-index: -4;
+  z-index: 0;
 }
 
 .vc-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    180deg,
-    rgba(3, 15, 27, 0.92),
-    rgba(7, 23, 39, 0.82),
-    rgba(3, 15, 27, 0.96)
+    135deg,
+    rgba(3, 17, 28, 0.96),
+    rgba(5, 22, 36, 0.88),
+    rgba(3, 13, 23, 0.94)
   );
-  z-index: -3;
+  z-index: 1;
 }
 
 .vc-top-light {
   position: absolute;
   top: 0;
-  left: 50%;
-  width: 70%;
+  left: 0;
+  width: 100%;
   height: 2px;
-  transform: translateX(-50%);
   background: linear-gradient(
     90deg,
     transparent,
-    #8caec8,
+    #8ba8ba,
     transparent
   );
-  z-index: -1;
-}
-
-.vc-bottom-light {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 80%;
-  height: 2px;
-  transform: translateX(-50%);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #789ab7,
-    transparent
-  );
+  z-index: 2;
 }
 
 .vc-content {
   position: relative;
+  z-index: 3;
   width: 100%;
-  margin: 0 auto;
 }
 
-/* ==============================
+/* =====================================
    HEADING
-================================ */
+===================================== */
 
 .vc-heading {
   text-align: center;
   padding: 0 20px;
-  margin-bottom: 45px;
+  margin-bottom: 50px;
 }
 
 .vc-eyebrow {
   display: inline-block;
-  padding: 8px 22px;
-  border: 1px solid rgba(166, 192, 215, 0.4);
-  border-radius: 30px;
-  background: rgba(255, 255, 255, 0.06);
-  color: #c0d5e7;
+  padding: 10px 24px;
+  border: 1px solid rgba(177, 207, 228, 0.25);
+  border-radius: 40px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #d0e0ed;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 3px;
+  letter-spacing: 4px;
 }
 
 .vc-heading h1 {
-  margin: 18px 0 15px;
-  font-size: clamp(32px, 4vw, 58px);
-  font-weight: 800;
-  letter-spacing: -1.5px;
-  line-height: 1.2;
+  margin: 24px 0 18px;
   color: #ffffff;
+  font-size: clamp(34px, 5vw, 64px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1.2;
 }
 
 .vc-heading h1 span {
   background: linear-gradient(
-    135deg,
+    90deg,
     #ffffff,
-    #8caec8,
-    #cbd5e1
+    #9bb6ca
   );
+
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .vc-line {
-  width: 75px;
+  width: 80px;
   height: 3px;
-  margin: 18px auto;
-  border-radius: 10px;
+  margin: 20px auto;
+  border-radius: 5px;
+
   background: linear-gradient(
     90deg,
-    #426b8c,
-    #d6e5f2,
-    #426b8c
+    #375d76,
+    #c4d6e4,
+    #375d76
   );
 }
 
 .vc-heading p {
-  max-width: 650px;
-  margin: 15px auto 0;
-  font-size: 15px;
+  color: #c0d0df;
+  font-size: 16px;
   line-height: 1.8;
-  color: #c2cdd8;
-  font-weight: 400;
+  max-width: 750px;
+  margin: 20px auto 0;
 }
 
-/* ==============================
-   CONTINUOUS MOVING SLIDER
-================================ */
+/* =====================================
+   MANUAL CUSTOMER SLIDER
+===================================== */
 
-.vc-slider {
+.vc-slider-wrapper {
   position: relative;
   width: 100%;
-  overflow: hidden;
-  padding: 15px 0 25px;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 75px;
+}
+
+.vc-slider {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  touch-action: pan-x pan-y;
+  padding: 12px 0 25px;
+}
+
+.vc-slider::-webkit-scrollbar {
+  display: none;
 }
 
 .vc-track {
   display: flex;
-  width: max-content;
-  animation: vcScroll 25s linear infinite;
-  will-change: transform;
-}
-
-.vc-group {
-  display: flex;
   align-items: stretch;
-  gap: 24px;
-  padding-right: 24px;
-  flex-shrink: 0;
+  gap: 26px;
+  width: max-content;
+
+  /* NO AUTOMATIC MOVEMENT */
+
+  animation: none !important;
+  transform: none !important;
 }
 
-@keyframes vcScroll {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* ==============================
+/* =====================================
    CUSTOMER CARDS
-================================ */
+===================================== */
 
 .vc-card {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 300px;
-  min-height: 320px;
-  padding: 25px 22px 20px;
-  box-sizing: border-box;
+  width: 320px;
+  flex: 0 0 320px;
+  min-height: 365px;
+  padding: 30px 25px 22px;
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: 18px;
-  overflow: hidden;
-  flex-shrink: 0;
-  isolation: isolate;
 
   background: linear-gradient(
     145deg,
     #ffffff,
-    #f2f5f8,
-    #dce4eb
+    #f1f5f8,
+    #e4ebf1
   );
 
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 
-  box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+  scroll-snap-align: start;
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
 
   transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease;
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
 }
 
 .vc-card:hover {
-  transform: translateY(-7px);
+  border-color: #a8c9df;
 
   box-shadow:
-    0 18px 35px rgba(0, 0, 0, 0.35),
-    0 0 20px rgba(150, 190, 220, 0.25);
+    0 15px 35px rgba(0, 0, 0, 0.35),
+    0 0 20px rgba(133, 190, 225, 0.25);
 }
 
-/* ==============================
-   METALLIC SHINE
-================================ */
+/* METALLIC SHINE EFFECT */
 
 .vc-card-shine {
   position: absolute;
   top: 0;
-  left: -120%;
+  left: -100%;
   width: 70%;
   height: 100%;
-  pointer-events: none;
 
   background: linear-gradient(
     110deg,
     transparent,
-    rgba(255, 255, 255, 0.65),
+    rgba(255, 255, 255, 0.8),
     transparent
   );
 
   transform: skewX(-20deg);
-  animation: vcShine 6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+  transition: left 0.8s ease;
 }
 
-@keyframes vcShine {
-  0%,
-  45% {
-    left: -120%;
-  }
-
-  85%,
-  100% {
-    left: 150%;
-  }
+.vc-card:hover .vc-card-shine {
+  left: 140%;
 }
 
-/* ==============================
-   COMPANY LOGOS
-   WHITE BACKGROUND BLENDING
-================================ */
+/* COMPANY LOGO */
 
 .vc-logo-box {
   width: 100%;
-  height: 135px;
+  height: 145px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 18px;
-  background: transparent;
-  overflow: hidden;
+
+  margin-bottom: 20px;
 }
 
 .vc-logo {
   width: 100%;
-  max-width: 220px;
-  height: 115px;
-
+  max-width: 235px;
+  max-height: 125px;
   object-fit: contain;
-  object-position: center;
-
-  display: block;
-
-  background: transparent !important;
-
-  /* Blend white image background */
-  mix-blend-mode: multiply;
-
-  border: none;
-  box-shadow: none;
-
   user-select: none;
-  -webkit-user-drag: none;
-
-  transition: transform 0.4s ease;
 }
 
-/* LPT LOGO ONLY - INCREASED SIZE */
+/* LPT LOGO SIZE */
 
-.vc-logo-box .vc-logo[alt*="LPT" i] {
+.vc-lpt-logo {
   transform: scale(1.6);
   transform-origin: center;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-  background: transparent !important;
 }
 
-/* ==============================
-   COMPANY DESCRIPTION
-================================ */
+/* COMPANY DESCRIPTION */
 
 .vc-description {
-  position: relative;
-  flex: 1;
-  margin: 0;
-  padding: 0 3px;
-  color: #35465a;
-  font-size: 13px;
+  color: #344554;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.8;
   text-align: center;
+  margin: 0 0 20px;
+  flex: 1;
 }
 
 .vc-card-line {
   width: 100%;
   height: 1px;
-  margin: 18px 0 14px;
+  margin: 0 0 18px;
 
   background: linear-gradient(
     90deg,
     transparent,
-    #a7b7c5,
+    #c2cdd6,
     transparent
   );
 }
 
-/* ==============================
-   LOCATION
-================================ */
+/* LOCATION */
 
 .vc-location {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  color: #365b79;
-}
 
-.vc-location span {
-  font-size: 11px;
+  color: #42647d;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 2px;
 }
 
-.vc-location svg {
-  flex-shrink: 0;
-  color: #426b8c;
-}
+/* =====================================
+   LEFT AND RIGHT ARROW BUTTONS
+===================================== */
 
-/* ==============================
-   PARTNERSHIP VALUES
-================================ */
+.vc-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
 
-.vc-values {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  width: 48px;
+  height: 48px;
+  padding: 0;
 
-  width: 90%;
-  max-width: 1150px;
-  margin: 35px auto 0;
-  padding: 25px 15px;
-
-  box-sizing: border-box;
-  border-radius: 15px;
-
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.09),
-    rgba(255, 255, 255, 0.025)
-  );
-
-  border: 1px solid rgba(172, 196, 217, 0.2);
-
-  backdrop-filter: blur(12px);
-}
-
-.vc-value {
   display: flex;
   align-items: center;
   justify-content: center;
 
-  gap: 12px;
-  padding: 10px 15px;
+  border: 1px solid rgba(208, 230, 245, 0.55);
+  border-radius: 50%;
 
-  border-right: 1px solid rgba(255, 255, 255, 0.15);
+  background: linear-gradient(
+    145deg,
+    #214258,
+    #051826
+  );
+
+  color: #ffffff;
+
+  box-shadow:
+    0 5px 20px rgba(0, 0, 0, 0.4),
+    inset 0 1px 2px rgba(255, 255, 255, 0.2);
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.vc-value:last-child {
-  border-right: none;
+.vc-prev {
+  left: 14px;
 }
 
-.vc-value svg {
-  color: #a9c5dc;
-  flex-shrink: 0;
-  transition: transform 0.3s ease;
+.vc-next {
+  right: 14px;
 }
 
-.vc-value:hover svg {
-  transform: translateY(-4px);
+.vc-arrow:hover {
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #c1d5e4
+  );
+
+  color: #0a3048;
+
+  box-shadow:
+    0 0 25px rgba(152, 208, 245, 0.65),
+    0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.vc-arrow:focus-visible {
+  outline: 3px solid #a9d7f5;
+  outline-offset: 4px;
+}
+
+/* =====================================
+   PARTNERSHIP VALUES
+===================================== */
+
+.vc-values {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 1200px;
+  margin: 35px auto 0;
+  padding: 0 30px;
+  gap: 20px;
+}
+
+.vc-value {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  padding: 25px 15px;
+
+  border: 1px solid rgba(175, 204, 224, 0.15);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+
+  color: #b6cedf;
+  text-align: center;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .vc-value span {
   font-size: 13px;
   font-weight: 600;
-  color: #e2eaf2;
-  line-height: 1.5;
+  color: #d7e4ed;
 }
 
-/* ==============================
+.vc-value:hover {
+  background: rgba(140, 183, 214, 0.1);
+  border-color: rgba(180, 220, 245, 0.4);
+}
+
+.vc-bottom-light {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #698da6,
+    transparent
+  );
+}
+
+/* =====================================
    TABLET RESPONSIVE
-================================ */
+===================================== */
 
 @media (max-width: 1024px) {
-  .vc-section {
-    padding: 40px 0;
+
+  .vc-slider-wrapper {
+    padding: 0 60px;
   }
 
   .vc-card {
-    width: 280px;
-  }
-
-  .vc-group {
-    gap: 20px;
-    padding-right: 20px;
+    width: 290px;
+    flex-basis: 290px;
   }
 
   .vc-values {
     grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
   }
 
-  .vc-value:nth-child(2) {
-    border-right: none;
+  .vc-arrow {
+    width: 42px;
+    height: 42px;
   }
 }
 
-/* ==============================
+/* =====================================
    MOBILE RESPONSIVE
-================================ */
+===================================== */
 
 @media (max-width: 768px) {
+
   .vc-section {
+    padding: 50px 0 40px;
     min-height: auto;
-    padding: 35px 0;
   }
 
   .vc-heading {
@@ -457,200 +470,93 @@
   }
 
   .vc-heading h1 {
-    font-size: 34px;
-    letter-spacing: -0.8px;
+    font-size: 36px;
+    letter-spacing: -1px;
   }
 
   .vc-heading p {
-    font-size: 13px;
-    line-height: 1.7;
+    font-size: 14px;
   }
 
   .vc-eyebrow {
-    font-size: 9px;
-    letter-spacing: 2px;
-    padding: 7px 16px;
+    font-size: 10px;
+    letter-spacing: 3px;
   }
 
-  .vc-card {
-    width: 250px;
-    min-height: 300px;
-    padding: 20px 18px;
-    border-radius: 15px;
-  }
-
-  .vc-group {
-    gap: 16px;
-    padding-right: 16px;
-  }
-
-  .vc-logo-box {
-    height: 120px;
-    margin-bottom: 15px;
-    background: transparent;
-  }
-
-  .vc-logo {
-    max-width: 185px;
-    height: 100px;
-    background: transparent !important;
-    mix-blend-mode: multiply;
-  }
-
-  /* LPT MOBILE LOGO */
-
-  .vc-logo-box .vc-logo[alt*="LPT" i] {
-    transform: scale(1.6);
-  }
-
-  .vc-description {
-    font-size: 12px;
-    line-height: 1.7;
-  }
-
-  .vc-values {
-    width: 92%;
-    margin-top: 20px;
-    padding: 18px 10px;
-    gap: 18px 8px;
-  }
-
-  .vc-value {
-    flex-direction: column;
-    text-align: center;
-    padding: 10px 5px;
-    gap: 10px;
-    border-right: none;
-  }
-
-  .vc-value span {
-    font-size: 11px;
-  }
-
-  .vc-value svg {
-    width: 25px;
-    height: 25px;
+  .vc-slider-wrapper {
+    padding: 0 45px;
   }
 
   .vc-track {
-    animation-duration: 25s;
-  }
-}
-
-/* ==============================
-   SMALL MOBILE
-================================ */
-
-@media (max-width: 480px) {
-  .vc-heading h1 {
-    font-size: 29px;
+    gap: 16px;
   }
 
   .vc-card {
-    width: 235px;
+    width: min(270px, calc(100vw - 90px));
+    flex-basis: min(270px, calc(100vw - 90px));
+    min-height: 330px;
+    padding: 22px 20px;
+    border-radius: 14px;
   }
 
-  .vc-heading p {
-    font-size: 12px;
+  .vc-logo-box {
+    height: 125px;
   }
 
-  .vc-values {
-    border-radius: 12px;
-  }
-}
-
-/* ==============================
-   ACCESSIBILITY
-================================ */
-
-@media (prefers-reduced-motion: reduce) {
-  .vc-track,
-  .vc-card-shine {
-    animation: none;
+  .vc-logo {
+    max-width: 200px;
+    max-height: 110px;
   }
 
-  .vc-slider {
-    overflow-x: auto;
-  }
-}
-
-/* ===================================
-   REVIEW SUCCESS AND ERROR MESSAGE
-=================================== */
-
-.vrn-review-status {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  width: 100%;
-  margin: 0;
-  padding: 16px 18px;
-  border-radius: 9px;
-  font-size: 14px;
-  line-height: 1.6;
-  box-sizing: border-box;
-  animation: reviewStatusFade 0.4s ease;
-}
-
-.vrn-review-status svg {
-  flex-shrink: 0;
-}
-
-.vrn-review-status strong {
-  display: block;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.vrn-review-status p {
-  margin: 4px 0 0;
-  font-size: 12px;
-  font-weight: 500;
-}
-
-/* SUCCESS MESSAGE */
-
-.vrn-review-status.success {
-  background: #ecfdf3;
-  border: 1px solid #86efac;
-  color: #15803d;
-}
-
-/* ERROR MESSAGE */
-
-.vrn-review-status.error {
-  background: #fef2f2;
-  border: 1px solid #fca5a5;
-  color: #b91c1c;
-}
-
-/* SUCCESS ANIMATION */
-
-@keyframes reviewStatusFade {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* MOBILE RESPONSIVE */
-
-@media (max-width: 768px) {
-  .vrn-review-status {
-    padding: 13px;
-    gap: 10px;
-  }
-
-  .vrn-review-status strong {
+  .vc-description {
     font-size: 13px;
   }
 
-  .vrn-review-status p {
-    font-size: 11px;
+  .vc-arrow {
+    width: 34px;
+    height: 34px;
+  }
+
+  .vc-arrow svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .vc-prev {
+    left: 5px;
+  }
+
+  .vc-next {
+    right: 5px;
+  }
+
+  .vc-values {
+    margin-top: 25px;
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .vc-value {
+    padding: 20px 10px;
+  }
+
+  .vc-value span {
+    font-size: 12px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .vc-card,
+  .vc-card-shine,
+  .vc-arrow,
+  .vc-value {
+    transition: none;
+  }
+
+  .vc-slider {
+    scroll-behavior: auto;
   }
 }
