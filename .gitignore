@@ -7,15 +7,16 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# React and Vite
+node_modules/
+dist/
+dist-ssr/
 *.local
 
-# Editor directories and files
+# Editor files
 .vscode/*
 !.vscode/extensions.json
-.idea
+.idea/
 .DS_Store
 *.suo
 *.ntvs*
@@ -23,8 +24,6 @@ dist-ssr
 *.sln
 *.sw?
 
-# Django secret key
-backend/.django_secret_key
 # Python and Django
 backend/venv/
 __pycache__/
@@ -33,6 +32,8 @@ __pycache__/
 backend/db.sqlite3
 backend/staticfiles/
 backend/.django_secret_key
+
+# Environment variables
 .env
 .env.*
 !.env.example
