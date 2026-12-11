@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 
 import {
@@ -19,6 +18,9 @@ import {
   machinery,
   instruments,
 } from "./productData";
+
+// NEW PRECISION INSTRUMENTS COVER IMAGE
+import trimosV5 from "./assets/instruments/trimos-v5.png";
 
 import "./Products.css";
 
@@ -57,8 +59,13 @@ const categories = [
     description:
       "High-quality instruments for accurate measurement.",
     icon: Ruler,
-    image: instruments?.[0]?.image,
+
+    // UPDATED COVER IMAGE
+    image: trimosV5,
+
+    // INNER PRODUCTS UNCHANGED
     products: instruments || [],
+
     primary: "#ED7900",
     secondary: "#BD4100",
   },
@@ -243,7 +250,7 @@ export default function Products() {
 
                   <p>{category.description}</p>
 
-                  {/* PRODUCT COUNT — UNCHANGED */}
+                  {/* PRODUCT COUNT */}
 
                   <div className="vrn-category-count">
 
@@ -389,7 +396,7 @@ export default function Products() {
 
               </div>
 
-              {/* PRODUCT COUNT — UNCHANGED */}
+              {/* PRODUCT COUNT */}
 
               <div className="vrn-product-count">
 
